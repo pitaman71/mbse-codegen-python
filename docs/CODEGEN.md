@@ -195,6 +195,21 @@ requires.
 
 ## Resolved
 
+- **The whole of Basic's vocabulary**, as the user decided: mbse-expressions' Basic dialect
+  (`mbse.Expressions.Dialects.Basic`) is meant to provide a nominal vocabulary of scalar operations and
+  language-neutral scalar datatypes, and codegen must generate correct and performant datatypes for at least the whole
+  of that vocabulary: every Basic value domain (`OfBool`, `OfInteger`, `OfIeee754`, `OfBits`, `OfBytes`,
+  `OfUnicode`, `OfIeee1164`, `OfEnum`, `OfPacked`) with all its parameters, not only today's five `basic` natives.
+  The user has since decided that Basic should be removed, its datatypes' semantics belonging to dialects of each
+  language's built-ins and of interoperation types (mbse-schemas' FRAMEWORK.md, Resolved, "Semantics of datatypes and
+  operations belong to dialects"), and that schemas' base palette (`OfText`, `OfBinary`, `OfInteger`, `OfFloat`,
+  `OfDecimal`, `OfEnum`) holds the datatypes on which every concrete one is based (the same, "The schema vocabulary
+  is refactored for open-world modeling"); what codegen must cover in its place is open.
+
+- **Translating across languages is transforms**, as the user decided (the same Resolved entry): translating
+  expressions and statements across language boundaries is part of the gamified-transforms process this repository
+  prototypes, not a separate mechanism.
+
 - **Slotting is a transform decision**, as the user decided: whether a class has slots (`@dataclass(slots=True)`:
   fixed attributes in place of a per-instance `__dict__`, smaller and faster, a misspelled attribute refused) is a
   parameter of the step that writes it, `slots` (a `bool`), of `Dataclass`, `Union`, `Intersection` and `Entry`, not a
